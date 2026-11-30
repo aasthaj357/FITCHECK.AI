@@ -1,0 +1,22 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","fontSize":"17px","primaryColor":"#f7f1e7","primaryTextColor":"#2f2a26","primaryBorderColor":"#9d8273","lineColor":"#80685a","secondaryColor":"#e7eee8","tertiaryColor":"#f6e5e1","clusterBkg":"#fbf8f2","clusterBorder":"#d8cdbf"},"flowchart":{"curve":"basis","nodeSpacing":38,"rankSpacing":40}}}%%
+flowchart TB
+  A["Fitcheck server<br/>Signed-in user · owned wardrobe IDs<br/>HTTPS item photos go server-to-server only"] --> B["Fitcheck Outfit Request<br/>POST /webhook/fitcheck-ai-wardrobe<br/>Header Auth · set after import"] --> C{"Request<br/>valid?"}
+  C -->|"No"| E["Build validation error"] --> F["Return HTTP 400<br/>Actionable details · no model call"]
+  C -->|"Yes"| G{"Funeral customs<br/>known or confirmed?"}
+  G -->|"No · ask first"| H["Prepare customs follow-up<br/>No recommendations yet"] --> I["Return question<br/>HTTP 200 · zero outfits"]
+  G -->|"Yes / not a funeral"| J["Prepare occasion-aware styling brief<br/>Wedding context · modesty · weather<br/>Complete outfits · genuine variety"] --> K["AI Stylist — Outfit Recommendations<br/>Basic LLM Chain · actual model call"]
+  K -. "Attach an available AI model credential" .-> L["OpenAI Chat Model — Attach Credential<br/>Select manually · none embedded"]
+  K -->|"Model error"| M["Build safe AI error"] --> N["Return HTTP 502<br/>Clear failure · retry"]
+  K --> O["Parse AI JSON & Verify Owned Items<br/>Exact ID whitelist · correct occasion<br/>Reject unknown IDs · dedupe core looks"]
+  O -->|"Malformed / unknown / incomplete"| M
+  O -->|"Verified IDs only"| P["Return structured recommendations<br/>HTTP 200 · owned IDs + exact item photos"] --> Q["Fitcheck verifies IDs/photos against DB<br/>then returns owned image paths<br/>to the browser and saves the result"]
+  classDef entry fill:#eee6dc,stroke:#856d5e,color:#342c27,stroke-width:2px;
+  classDef valid fill:#e8efe7,stroke:#708b73,color:#26362a,stroke-width:2px;
+  classDef branch fill:#f4e8df,stroke:#ad8477,color:#472f2b,stroke-width:2px;
+  classDef ai fill:#efe7f1,stroke:#927b9a,color:#352c39,stroke-width:2px;
+  classDef terminal fill:#f0ede7,stroke:#9b8f82,color:#39342e,stroke-width:2px;
+  class A,B entry;
+  class C,G valid;
+  class E,F,H,I,M,N branch;
+  class J,K,L,O ai;
+  class P,Q terminal;

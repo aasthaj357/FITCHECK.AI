@@ -1,0 +1,2521 @@
+{
+  "title": "Fitcheck n8n live-request fixtures",
+  "note": "Each cases[] entry is a copyable Fitcheck request payload plus testCase/expectedBehavior labels ignored by the webhook. The live app sends absolute item imageUrl values server-to-server; offline fixtures use null to avoid inventing photo hosts. The model never invents response photos: n8n copies exact imageUrl values from selected owned item records.",
+  "cases": [
+    {
+      "testCase": "wedding-mixed-30",
+      "requestId": "fixture-wedding-mixed-30",
+      "occasion": "wedding",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: South Asian daytime ceremony; festive but comfortable.\nDress code: Festive daytime"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 200 only after live AI credentials are configured; every returned ID must be present in wardrobeItems."
+    },
+    {
+      "testCase": "party-first-run",
+      "requestId": "fixture-party-first-run",
+      "occasion": "party",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner.\nDress code: Evening party"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 200 only after live AI credentials are configured; every returned ID must be present in wardrobeItems."
+    },
+    {
+      "testCase": "party-repeat-same-occasion",
+      "requestId": "fixture-party-repeat-same-occasion",
+      "occasion": "party",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner.\nDress code: Evening party"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "Run after party-first-run and compare core garment IDs; do not count accessory-only changes as a new look."
+    },
+    {
+      "testCase": "college-mixed-30",
+      "requestId": "fixture-college-mixed-30",
+      "occasion": "college",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner.\nDress code: Campus casual"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 200 only after live AI credentials are configured; every returned ID must be present in wardrobeItems."
+    },
+    {
+      "testCase": "office-mixed-30",
+      "requestId": "fixture-office-mixed-30",
+      "occasion": "office",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner.\nDress code: Smart casual office"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 200 only after live AI credentials are configured; every returned ID must be present in wardrobeItems."
+    },
+    {
+      "testCase": "funeral-customs-question",
+      "requestId": "fixture-funeral-customs-question",
+      "occasion": "funeral",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "confirmedNoCustoms": false,
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner."
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 200 follow-up response; outfits is empty; must ask customs or explicit confirmation."
+    },
+    {
+      "testCase": "funeral-customs-explicit",
+      "requestId": "fixture-funeral-customs-explicit",
+      "occasion": "funeral",
+      "stylePreferences": {
+        "preferredColors": [
+          "navy",
+          "black"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "funeralCustoms": "Please use subdued navy or black attire and respect the family’s stated customs.",
+        "confirmedNoCustoms": false,
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner."
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 200 only after live AI credentials are configured; every returned ID must be present in wardrobeItems."
+    },
+    {
+      "testCase": "wedding-only-ethnic",
+      "requestId": "fixture-wedding-only-ethnic",
+      "occasion": "wedding",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Traditional South Asian celebration; do not assume customs beyond this statement.\nDress code: Traditional"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "Use complete saree/lehenga/salwar sets; do not treat the dupatta as a complete outfit; return fewer if fewer distinct complete looks are possible."
+    },
+    {
+      "testCase": "college-only-separates",
+      "requestId": "fixture-college-only-separates",
+      "occasion": "college",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner.\nDress code: Relaxed campus"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "Use only owned tops/bottoms/footwear; produce distinctly different complete options if the model can."
+    },
+    {
+      "testCase": "vacation-mixed-30",
+      "requestId": "fixture-vacation-mixed-30",
+      "occasion": "vacation",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Sunny, 28°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner.\nDress code: Comfortable day-trip"
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bags",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 200 only after live AI credentials are configured; every returned ID must be present in wardrobeItems."
+    },
+    {
+      "testCase": "invalid-legacy-category",
+      "requestId": "fixture-invalid-legacy-category",
+      "occasion": "party",
+      "stylePreferences": {
+        "preferredColors": [
+          "ivory",
+          "rosewood",
+          "navy"
+        ],
+        "modesty": "Comfortable for a full day.",
+        "style": "Polished, comfortable and varied.",
+        "weather": "Mild, 22°C",
+        "notes": "Location: Jaipur, India\nCultural/event context: Use only the context stated here; South Asian wardrobe owner."
+      },
+      "wardrobeItems": [
+        {
+          "id": "demo-backpack",
+          "name": "Charcoal canvas backpack",
+          "category": "bag",
+          "color": "Charcoal",
+          "description": "One compact charcoal canvas backpack with visible zip pockets and straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-belt",
+          "name": "Slim espresso leather belt",
+          "category": "accessories",
+          "color": "Espresso",
+          "description": "One slim espresso leather belt with an understated brass buckle.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-dress",
+          "name": "Understated black midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Black",
+          "description": "Simple matte black midi dress with a modest neckline and clean sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-heels",
+          "name": "Black kitten-heel shoes",
+          "category": "footwear",
+          "color": "Black",
+          "description": "A matching pair of black low kitten-heel shoes with a simple refined shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-tee",
+          "name": "Black cotton crew tee",
+          "category": "tops",
+          "color": "Black",
+          "description": "Mid-weight black cotton crew-neck T-shirt with a straight, easy fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-trousers",
+          "name": "Tailored black trousers",
+          "category": "bottoms",
+          "color": "Black",
+          "description": "High-rise matte black suiting trousers with a pressed straight leg.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-black-turtleneck",
+          "name": "Fine-knit black turtleneck",
+          "category": "tops",
+          "color": "Black",
+          "description": "Fine-gauge black merino turtleneck; understated, warm and easy to layer.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-camel-coat",
+          "name": "Camel tailored coat",
+          "category": "layers",
+          "color": "Camel",
+          "description": "Long camel wool coat with refined lapels and a clean single-breasted front.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cardigan",
+          "name": "Oatmeal cashmere cardigan",
+          "category": "layers",
+          "color": "Oatmeal",
+          "description": "Soft oatmeal fine-knit cardigan with a button front and easy layering fit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-clutch",
+          "name": "Muted rose evening clutch",
+          "category": "bags",
+          "color": "Rose",
+          "description": "One compact rose evening clutch with a simple closure and no extra contents.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-cream-trousers",
+          "name": "Wide-leg cream trousers",
+          "category": "bottoms",
+          "color": "Cream",
+          "description": "Light cream wide-leg trousers with a clean tailored waistband.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-dupatta",
+          "name": "Rose organza dupatta",
+          "category": "ethnic-wear",
+          "color": "Muted rose",
+          "description": "One lightweight rose organza dupatta with a fine, understated border.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-floral-dress",
+          "name": "Garden-print midi dress",
+          "category": "dresses-one-pieces",
+          "color": "Ivory / sage",
+          "description": "Ivory midi dress with a small sage botanical print and an easy A-line shape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-gold-jewellery",
+          "name": "Delicate gold jewellery set",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One matching fine gold-tone necklace and small earring set.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-kurta",
+          "name": "Ivory embroidered kurta",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Ivory cotton kurta with restrained tonal embroidery at the neckline and cuffs.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-leather-jacket",
+          "name": "Black leather jacket",
+          "category": "layers",
+          "color": "Black",
+          "description": "Black leather biker jacket with restrained hardware and a compact silhouette.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-lehenga",
+          "name": "Plum embroidered lehenga set",
+          "category": "ethnic-wear",
+          "color": "Deep plum",
+          "description": "One matching deep-plum lehenga set with its own skirt, blouse and dupatta.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-loafers",
+          "name": "Polished espresso loafers",
+          "category": "footwear",
+          "color": "Espresso",
+          "description": "A pair of espresso-brown leather loafers with classic stitching and a low heel.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-navy-suit",
+          "name": "Navy single-breasted blazer",
+          "category": "layers",
+          "color": "Navy",
+          "description": "A single navy tailored blazer with clean lapels; trousers are not included.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-salwar-suit",
+          "name": "Sage embroidered salwar suit",
+          "category": "ethnic-wear",
+          "color": "Soft sage",
+          "description": "A coordinated sage kurta, matching salwar trousers and dupatta as one owned suit.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-sandals",
+          "name": "Tan leather sandals",
+          "category": "footwear",
+          "color": "Tan",
+          "description": "A matching pair of tan leather flat sandals with clean, secure straps.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-saree",
+          "name": "Rosewood silk saree",
+          "category": "ethnic-wear",
+          "color": "Rosewood",
+          "description": "Rosewood silk saree with a fine gold edge; shown as the single saree textile.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-satin-skirt",
+          "name": "Rosewood satin midi skirt",
+          "category": "bottoms",
+          "color": "Muted rose",
+          "description": "Muted rosewood A-line satin midi skirt with a soft, fluid drape.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-silk-blouse",
+          "name": "Champagne silk blouse",
+          "category": "tops",
+          "color": "Champagne",
+          "description": "Champagne silk blouse with a softly luminous finish and modest long sleeves.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-straight-jeans",
+          "name": "Classic straight-leg denim",
+          "category": "bottoms",
+          "color": "Mid blue",
+          "description": "Mid-wash mid-rise straight-leg jeans with a classic five-pocket finish.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-tote",
+          "name": "Structured cognac tote",
+          "category": "bags",
+          "color": "Cognac",
+          "description": "One structured cognac leather tote with an open top and clean handles.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-watch",
+          "name": "Gold oval-face watch",
+          "category": "accessories",
+          "color": "Gold",
+          "description": "One refined gold-tone oval-face wristwatch with a slim matching bracelet.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-shirt",
+          "name": "The crisp white shirt",
+          "category": "tops",
+          "color": "Ivory",
+          "description": "Breathable ivory poplin button-down with relaxed cuffs and a clean collar.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-sneakers",
+          "name": "Clean white leather sneakers",
+          "category": "footwear",
+          "color": "White",
+          "description": "A pair of clean white low-top leather sneakers with a simple lace-up design.",
+          "imageUrl": null
+        },
+        {
+          "id": "demo-white-tee",
+          "name": "Soft white T-shirt",
+          "category": "tops",
+          "color": "White",
+          "description": "Soft white cotton crew-neck tee with a relaxed drape and short sleeves.",
+          "imageUrl": null
+        }
+      ],
+      "expectedBehavior": "HTTP 400 validation error; legacy category is not silently mapped in an n8n request."
+    }
+  ]
+}

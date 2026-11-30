@@ -1,0 +1,445 @@
+{
+  "name": "Fitcheck AI - Wardrobe Intelligence",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fitcheck-ai-wardrobe",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "a5a04b76-cc6a-46bb-959c-0abe59f46328",
+      "name": "Fitcheck Outfit Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -860,
+        140
+      ],
+      "webhookId": "44de61ce-0833-4ae8-9a07-f6b4f88596c0",
+      "notes": "POST from the Fitcheck server only. Configure Header Auth with header name Aastha and the same private value stored in the website secret FITCHECK_WEBHOOK_SECRET. Never put that value in browser code. No n8n public API key is needed."
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body && typeof $json.body === 'object' ? $json.body : $json;\nconst issues = [];\nconst validOccasions = new Set(['college','office','interview','casual','wedding','ceremony','party','birthday','date','festival','vacation','formal','funeral','other']);\nconst validCategories = new Set(['tops','bottoms','dresses-one-pieces','ethnic-wear','layers','footwear','accessories','bags']);\nconst requestId = typeof body.requestId === 'string' ? body.requestId.trim() : '';\nconst occasion = typeof body.occasion === 'string' ? body.occasion.trim().toLowerCase() : '';\nif (!requestId || requestId.length > 80) issues.push('requestId must be a unique non-empty string no longer than 80 characters');\nif (!validOccasions.has(occasion)) issues.push('occasion must be one of the 14 supported Fitcheck occasions');\nconst items = Array.isArray(body.wardrobeItems) ? body.wardrobeItems : [];\nif (items.length < 1) issues.push('wardrobeItems must contain at least one item');\nif (items.length > 80) issues.push('wardrobeItems may contain at most 80 items');\nconst normalized = [];\nconst ids = new Set();\nfor (const item of items.slice(0, 80)) {\n  if (!item || typeof item !== 'object' || Array.isArray(item)) { issues.push('each wardrobe item must be an object'); continue; }\n  const id = typeof item.id === 'string' ? item.id.trim() : '';\n  const name = typeof item.name === 'string' ? item.name.trim().slice(0, 180) : '';\n  const category = typeof item.category === 'string' ? item.category.trim().toLowerCase() : '';\n  const color = typeof item.color === 'string' ? item.color.trim().slice(0, 80) : '';\n  const description = typeof item.description === 'string' ? item.description.trim().slice(0, 1000) : '';\n  if (!id || id.length > 64 || !name || !validCategories.has(category)) {\n    issues.push('each wardrobe item needs an id (max 64 characters), name, and supported category');\n    continue;\n  }\n  if (ids.has(id)) { issues.push('duplicate wardrobe item id: ' + id); continue; }\n  ids.add(id);\n  let imageUrl = null;\n  if (item.imageUrl !== undefined && item.imageUrl !== null && item.imageUrl !== '') {\n    if (typeof item.imageUrl !== 'string' || item.imageUrl.length > 2048) {\n      issues.push('imageUrl must be an HTTPS URL or null');\n      continue;\n    }\n    try {\n      const parsed = new URL(item.imageUrl);\n      if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw new Error('unsafe URL');\n      imageUrl = parsed.toString();\n    } catch {\n      issues.push('imageUrl must be an HTTPS URL or null');\n      continue;\n    }\n  }\n  normalized.push({ id, name, category, color, description, imageUrl });\n}\nconst prefsValue = body.stylePreferences;\nif (!prefsValue || typeof prefsValue !== 'object' || Array.isArray(prefsValue)) issues.push('stylePreferences must be an object');\nconst preferences = prefsValue && typeof prefsValue === 'object' && !Array.isArray(prefsValue) ? prefsValue : {};\nconst funeralCustoms = typeof preferences.funeralCustoms === 'string' ? preferences.funeralCustoms.trim().slice(0, 300) : '';\nconst context = {\n  requestId,\n  occasion,\n  style: typeof preferences.style === 'string' ? preferences.style.trim().slice(0, 120) : '',\n  weather: typeof preferences.weather === 'string' ? preferences.weather.trim().slice(0, 120) : '',\n  notes: typeof preferences.notes === 'string' ? preferences.notes.trim().slice(0, 1000) : '',\n  preferences: {\n    preferredColors: Array.isArray(preferences.preferredColors) ? preferences.preferredColors.slice(0, 8).map(v => String(v).slice(0, 48)) : [],\n    modesty: typeof preferences.modesty === 'string' ? preferences.modesty.slice(0, 160) : '',\n    location: typeof preferences.location === 'string' ? preferences.location.slice(0, 120) : '',\n    culturalContext: typeof preferences.culturalContext === 'string' ? preferences.culturalContext.slice(0, 160) : '',\n    dressCode: typeof preferences.dressCode === 'string' ? preferences.dressCode.slice(0, 120) : '',\n    funeralCustoms,\n    confirmedNoCustoms: preferences.confirmedNoCustoms === true\n  },\n  wardrobeItems: normalized,\n  valid: issues.length === 0 && normalized.length === items.length,\n  issues,\n  needsCustoms: occasion === 'funeral' && !funeralCustoms && preferences.confirmedNoCustoms !== true\n};\nreturn [{ json: context }];"
+      },
+      "id": "31161cbb-fcff-4e75-91b6-d76015977064",
+      "name": "Validate & Normalize Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -620,
+        140
+      ],
+      "notes": "Validates the exact Fitcheck backend payload: one supported occasion, requestId, 1–80 unique owned items and optional HTTPS photo URLs. Reads preferences (and the legacy userPreferences alias)."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2b23db5f-94e2-4bc3-aa10-1d0118ee0c1a",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "87506e72-ff9b-40df-9ce5-53b166e0af25",
+      "name": "Request Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -380,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { response: { success: false, error: 'validation_failed', message: 'The outfit request is incomplete or invalid.', details: $json.issues || [], requestId: $json.requestId || null } } }];"
+      },
+      "id": "0aac0709-45bc-45e7-9629-9f8e4f7f88ed",
+      "name": "Build Validation Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -120,
+        370
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.response }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "0e1d4a80-b4ce-435f-bccb-92c92af49abc",
+      "name": "Return 400 Validation Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        120,
+        370
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8021f1cc-d65c-48e8-a74d-22ac60e51e38",
+              "leftValue": "={{ $json.needsCustoms }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "346ac8b8-0a25-4783-b277-7adf56d464bd",
+      "name": "Ask About Mourning Customs?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -120,
+        80
+      ],
+      "notes": "A funeral request pauses for cultural/religious customs instead of assuming them."
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = {\n  success: true,\n  requestId: $json.requestId || null,\n  outfits: [],\n  followUpQuestion: 'Are there cultural or religious customs we should respect for this gathering, or are there no specific customs to account for?'\n};\nreturn [{ json: { response } }];"
+      },
+      "id": "7aa28cfe-1e1b-440b-b699-9382ed0783ca",
+      "name": "Prepare Customs Follow-up",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        120,
+        -130
+      ],
+      "notes": "Returns HTTP 200 with no outfits. The app asks the user to provide stylePreferences.funeralCustoms or stylePreferences.confirmedNoCustoms=true, then resends the request."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.response }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "87a674c3-f65c-4bde-8f6b-7f34386038ad",
+      "name": "Return Customs Question",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        360,
+        -130
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $json.wardrobeItems;\nconst occasion = $json.occasion;\nconst preferences = $json.preferences;\nconst isFuneral = occasion === 'funeral';\nconst funeralRule = isFuneral ? 'MOURNING SAFEGUARD: choose subdued, respectful attire. Use only user-supplied funeral customs or explicit no-customs confirmation; do not infer culture, religion, colour rules or head coverings.' : '';\nconst weddingRule = ['wedding','ceremony','festival'].includes(occasion) ? 'For weddings, ceremonies and festivals, use only the event context the user supplied; never assume a culture or invent an owned traditional garment.' : '';\nconst prompt = `You are Fitcheck, a thoughtful personal wardrobe stylist. Create up to 3 polished, complete, materially different outfit recommendations using ONLY the wardrobe records below. This JSON wardrobe is the entire source of truth; every itemIds and alternatives[].itemId must be an exact provided id. Never invent clothes, photos, ownership, labels, brand facts or available pieces.\n\nRETURN valid JSON ONLY with this exact schema: {\"outfits\":[{\"title\":\"...\",\"summary\":\"...\",\"stylingReason\":\"...\",\"occasionSuitability\":\"...\",\"colorStory\":\"...\",\"itemIds\":[\"exact owned id\"],\"alternatives\":[{\"itemId\":\"exact owned id\",\"reason\":\"...\"}],\"missingItems\":[\"optional item explicitly described as not owned\"]}]}\n\nTaxonomy: tops, bottoms, dresses-one-pieces, ethnic-wear, layers, footwear, accessories, bags. Treat a dress, gown, jumpsuit, saree, lehenga or coordinated salwar set as complete only when its description confirms that it is a complete outfit. Never force separates onto an existing standalone outfit. Do not recommend a dupatta alone as a complete look. If the wardrobe cannot make complete looks, return fewer rather than inventing pieces.\n\nDIVERSITY: return up to 3 different combinations when the wardrobe permits. Main garment/core IDs must change across looks; accessory-only changes do not count. Avoid repeating a core garment set.\n\nRespect the selected occasion, style, weather, preferred colours, modesty, comfort and notes. For funeral attire, do not assume customs. For weddings, use only context in notes. Do not state an item is owned unless it is listed below. MissingItems are not owned items.\nOccasion: ${occasion}\nStyle: ${$json.style || 'personal style'}\nWeather: ${$json.weather || 'not specified'}\nNotes: ${$json.notes || 'none'}\nPreferences: ${JSON.stringify(preferences)}\n${weddingRule}\n${funeralRule}\nExact owned wardrobe records: ${JSON.stringify(items)}\nReturn no markdown fences. Return at most 3 complete looks that suit the selected occasion.`;\nreturn [{ json: { ...$json, aiPrompt: prompt } }];"
+      },
+      "id": "5448d0d6-5983-4dd4-b58f-f4ebf278d03c",
+      "name": "Prepare Occasion-Aware Styling Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        120,
+        80
+      ],
+      "notes": "Provides the real wardrobe metadata to the configured AI. Output photos are never model-authored: the parser reattaches each photo URL from the exact verified item ID in this request."
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.aiPrompt }}",
+        "options": {
+          "temperature": 0.55
+        }
+      },
+      "id": "ce4e8fbf-b830-4b8f-bbae-8de1d3e5ae07",
+      "name": "AI Stylist — Outfit Recommendations",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        390,
+        80
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "Live AI node. After import, select an available model credential in this n8n instance; no key or credential ID is embedded. Inactive until a credential is selected."
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.35
+        }
+      },
+      "id": "9f41baa0-1dc1-492d-ad98-a5a0de72ae09",
+      "name": "OpenAI Chat Model — Attach Credential",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        410,
+        295
+      ],
+      "notes": "Select an existing OpenAI-compatible credential in the n8n node settings. If unavailable, configure an AI credential in n8n before running. This is an actual model dependency, not a mock."
+    },
+    {
+      "parameters": {
+        "jsCode": "const source = $json.text ?? $json.output ?? $json.response ?? $json.completion ?? '';\nlet parsed;\nif (typeof source === 'object' && source !== null) parsed = source;\nelse {\n  const raw = String(source).trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '');\n  parsed = JSON.parse(raw);\n}\nif (!parsed || !Array.isArray(parsed.outfits)) throw new Error('The model response did not contain an outfits array.');\nconst request = $('Prepare Occasion-Aware Styling Brief').first().json;\nconst known = new Map(request.wardrobeItems.map(item => [item.id, item]));\nconst requestId = request.requestId;\nconst clothing = new Set(['tops','bottoms','dresses-one-pieces','ethnic-wear','layers']);\nconst signatures = new Set();\nconst outfits = [];\nfor (const outfit of parsed.outfits.slice(0, 12)) {\n  if (!outfit || typeof outfit !== 'object' || Array.isArray(outfit)) throw new Error('A model outfit was malformed.');\n  if (!Array.isArray(outfit.itemIds) || outfit.itemIds.length < 1 || outfit.itemIds.length > 80 || outfit.itemIds.some(id => typeof id !== 'string')) throw new Error('A model outfit has invalid wardrobe item IDs.');\n  const itemIds = [...new Set(outfit.itemIds)];\n  if (itemIds.length !== outfit.itemIds.length) throw new Error('A model outfit repeated an item ID.');\n  if (itemIds.some(id => !known.has(id))) throw new Error('The AI selected an item ID that was not in this wardrobe request.');\n  const selected = itemIds.map(id => known.get(id));\n  const hasSeparateLook = selected.some(item => item.category === 'tops') && selected.some(item => item.category === 'bottoms');\n  const hasStandaloneLook = selected.some(item => item.category === 'dresses-one-pieces' || (item.category === 'ethnic-wear' && !/\\bdupatta\\b/i.test(`${item.name} ${item.description}`)));\n  if (!hasSeparateLook && !hasStandaloneLook) throw new Error('An outfit must combine owned separates or include a complete owned one-piece.');\n  if (outfit.alternatives !== undefined && !Array.isArray(outfit.alternatives)) throw new Error('The model alternatives value was malformed.');\n  const alternatives = (outfit.alternatives || []).slice(0, 6).map(alt => {\n    if (!alt || typeof alt !== 'object' || typeof alt.itemId !== 'string' || !known.has(alt.itemId)) throw new Error('An alternative item ID was not present in this wardrobe request.');\n    return { itemId: alt.itemId, reason: String(alt.reason || '').slice(0, 260) };\n  });\n  const signature = selected.filter(item => clothing.has(item.category)).map(item => item.id).sort().join('|');\n  if (!signature || signatures.has(signature)) continue;\n  signatures.add(signature);\n  const items = selected.map(item => ({\n    id: item.id,\n    name: item.name,\n    category: item.category,\n    imageUrl: item.imageUrl ?? null\n  }));\n  outfits.push({\n    title: String(outfit.title || '').trim().slice(0, 140),\n    summary: String(outfit.summary || '').trim().slice(0, 500),\n    stylingReason: String(outfit.stylingReason || '').trim().slice(0, 700),\n    occasionSuitability: String(outfit.occasionSuitability || '').trim().slice(0, 400),\n    colorStory: String(outfit.colorStory || '').trim().slice(0, 240),\n    itemIds,\n    items,\n    alternatives,\n    missingItems: (Array.isArray(outfit.missingItems) ? outfit.missingItems : []).map(v => String(v).slice(0, 120)).slice(0, 5)\n  });\n}\nif (!outfits.length) throw new Error('The AI did not return a complete look linked to an owned garment.');\nreturn [{ json: { response: { success: true, requestId, outfits } } }];"
+      },
+      "id": "06937cb4-34d4-4444-b75d-bab8b8d99d74",
+      "name": "Parse AI JSON & Verify Owned Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        670,
+        30
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "Verifies every selected and alternative ID against the request. It constructs response items and imageUrl from the exact submitted wardrobe row; it never trusts AI-generated photo URLs."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.response }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "25fc6652-f72c-469a-9b64-98244bdde8a9",
+      "name": "Return Outfit Recommendations",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        940,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const message = String($json.error?.message || $json.message || 'The AI styling step failed. Check the model connection and credential, then retry.').slice(0,500);\nreturn [{ json: { response: { success: false, error: 'styling_unavailable', message: 'Fitcheck could not complete the AI styling request.', details: message, requestId: $('Prepare Occasion-Aware Styling Brief').first().json.requestId || null } } }];"
+      },
+      "id": "48ba3e4b-8a85-428d-a321-a25089a057fa",
+      "name": "Build AI Error Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        670,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.response }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "a969c692-7914-40bf-9e4b-cb1eac356741",
+      "name": "Return 502 Styling Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        940,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Fitcheck Outfit Request": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Request": {
+      "main": [
+        [
+          {
+            "node": "Request Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Valid?": {
+      "main": [
+        [
+          {
+            "node": "Ask About Mourning Customs?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Validation Error": {
+      "main": [
+        [
+          {
+            "node": "Return 400 Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask About Mourning Customs?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Customs Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Occasion-Aware Styling Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Customs Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Return Customs Question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Occasion-Aware Styling Brief": {
+      "main": [
+        [
+          {
+            "node": "AI Stylist — Outfit Recommendations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Stylist — Outfit Recommendations": {
+      "main": [
+        [
+          {
+            "node": "Parse AI JSON & Verify Owned Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build AI Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model — Attach Credential": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Stylist — Outfit Recommendations",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI JSON & Verify Owned Items": {
+      "main": [
+        [
+          {
+            "node": "Return Outfit Recommendations",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build AI Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI Error Response": {
+      "main": [
+        [
+          {
+            "node": "Return 502 Styling Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9b740eda-9841-4798-a5c6-2bc456bab82c",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

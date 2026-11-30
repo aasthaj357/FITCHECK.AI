@@ -1,0 +1,13 @@
+{
+  "routes": [
+    { "path": "/", "title": "Fitcheck AI — Your Wardrobe, Reimagined" },
+    { "path": "/login", "title": "Sign in — Fitcheck AI" },
+    { "path": "/signup", "title": "Create an account — Fitcheck AI" },
+    { "path": "/dashboard", "title": "Your style studio — Fitcheck AI" },
+    { "path": "/wardrobe", "title": "Digital wardrobe — Fitcheck AI" },
+    { "path": "/generate", "title": "Outfit studio — Fitcheck AI" },
+    { "path": "/saved", "title": "Saved looks — Fitcheck AI" },
+    { "path": "/insights", "title": "Style insights — Fitcheck AI" },
+    { "path": "/profile", "title": "Profile and preferences — Fitcheck AI" }
+  ]
+}
